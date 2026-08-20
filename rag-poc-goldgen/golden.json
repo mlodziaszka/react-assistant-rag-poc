@@ -1,0 +1,351 @@
+[ {
+  "question" : "How do I use createRoot from react-dom/client to render a React component into a specific element on an existing page?",
+  "type" : "named",
+  "target" : "react/learn/add-react-to-an-existing-project.md",
+  "source" : "react"
+}, {
+  "question" : "How can I add interactive React pieces to an existing Rails or Backbone site without rewriting the whole app?",
+  "type" : "unnamed",
+  "target" : "react/learn/add-react-to-an-existing-project.md",
+  "source" : "react"
+}, {
+  "question" : "How do I pass a promise from a React Server Component to a Client Component and unwrap it with use()?",
+  "type" : "named",
+  "target" : "react/learn/rsc-sandbox-test.md",
+  "source" : "react"
+}, {
+  "question" : "In React, how can I start fetching data on the server and have the client component wait for that same in-flight result instead of refetching?",
+  "type" : "unnamed",
+  "target" : "react/learn/rsc-sandbox-test.md",
+  "source" : "react"
+}, {
+  "question" : "How do I use babel-plugin-react-compiler and react-compiler-runtime to ship a compiled React library that supports React 17 and 18?",
+  "type" : "named",
+  "target" : "react/reference/react-compiler/compiling-libraries.md",
+  "source" : "react"
+}, {
+  "question" : "How can a React library author precompile their package before publishing to npm so users get optimized code without extra setup, even on older React versions?",
+  "type" : "unnamed",
+  "target" : "react/reference/react-compiler/compiling-libraries.md",
+  "source" : "react"
+}, {
+  "question" : "How do I use React's renderToPipeableStream to stream server-rendered HTML into a Node.js response?",
+  "type" : "named",
+  "target" : "react/reference/react-dom/server/renderToPipeableStream.md",
+  "source" : "react"
+}, {
+  "question" : "How can I server-render a React app as HTML into a Node.js writable stream and start streaming once the initial shell is ready?",
+  "type" : "unnamed",
+  "target" : "react/reference/react-dom/server/renderToPipeableStream.md",
+  "source" : "react"
+}, {
+  "question" : "How does React's isValidElement work and what values does it return true for?",
+  "type" : "named",
+  "target" : "react/reference/react/isValidElement.md",
+  "source" : "react"
+}, {
+  "question" : "How can I check in React whether some value is actually an element (from a JSX tag) rather than just any renderable node like a number or array?",
+  "type" : "unnamed",
+  "target" : "react/reference/react/isValidElement.md",
+  "source" : "react"
+}, {
+  "question" : "How do I set the ANDROID_HOME environment variable for React Native Android development on Linux?",
+  "type" : "named",
+  "target" : "react-native/_getting-started-linux-android.md",
+  "source" : "react-native"
+}, {
+  "question" : "What do I need to install and configure on Linux to build and run a React Native app on Android?",
+  "type" : "unnamed",
+  "target" : "react-native/_getting-started-linux-android.md",
+  "source" : "react-native"
+}, {
+  "question" : "How do I use DrawerLayoutAndroid in React Native to render a navigation drawer and set its position and width?",
+  "type" : "named",
+  "target" : "react-native/drawerlayoutandroid.md",
+  "source" : "react-native"
+}, {
+  "question" : "How can I add an Android-only slide-in navigation panel in React Native and control which side it comes from, its width, and open/close it programmatically?",
+  "type" : "unnamed",
+  "target" : "react-native/drawerlayoutandroid.md",
+  "source" : "react-native"
+}, {
+  "question" : "Which JavaScript engines can run React Native code — Hermes, JavaScriptCore, or V8 — and when is each used?",
+  "type" : "named",
+  "target" : "react-native/javascript-environment.md",
+  "source" : "react-native"
+}, {
+  "question" : "In React Native, what environments does my JavaScript actually execute in, and how do modern syntax features like async/await and optional chaining get supported?",
+  "type" : "unnamed",
+  "target" : "react-native/javascript-environment.md",
+  "source" : "react-native"
+}, {
+  "question" : "What properties does the React Native PressEvent object contain in an onPress callback?",
+  "type" : "named",
+  "target" : "react-native/pressevent.md",
+  "source" : "react-native"
+}, {
+  "question" : "In React Native, how can I get the touch coordinates relative to the element versus the whole screen from a press callback?",
+  "type" : "unnamed",
+  "target" : "react-native/pressevent.md",
+  "source" : "react-native"
+}, {
+  "question" : "How do I use TextInput in React Native to read user input with onChangeText and set a numeric keyboard?",
+  "type" : "named",
+  "target" : "react-native/textinput.md",
+  "source" : "react-native"
+}, {
+  "question" : "In React Native, how can I add a keyboard-driven text entry field with a placeholder, multiline support, and capture what the user types?",
+  "type" : "unnamed",
+  "target" : "react-native/textinput.md",
+  "source" : "react-native"
+}, {
+  "question" : "What props does the React Redux `<Provider>` component accept, and how do I use `serverState` for React 18 SSR hydration?",
+  "type" : "named",
+  "target" : "react-redux/api/Provider.md",
+  "source" : "react-redux"
+}, {
+  "question" : "How do I make my Redux store available to all components in a React Redux app and avoid hydration mismatches when hydrating server-rendered HTML?",
+  "type" : "unnamed",
+  "target" : "react-redux/api/Provider.md",
+  "source" : "react-redux"
+}, {
+  "question" : "How does useSelector() in React Redux decide whether to re-render, and how can I use shallowEqual to compare object results?",
+  "type" : "named",
+  "target" : "react-redux/api/hooks.md",
+  "source" : "react-redux"
+}, {
+  "question" : "Why does my React Redux component re-render every time when I return a new object with multiple store fields, and how do I avoid it?",
+  "type" : "unnamed",
+  "target" : "react-redux/api/hooks.md",
+  "source" : "react-redux"
+}, {
+  "question" : "How do I stop React Redux from emitting the useLayoutEffect warning in Jest unit tests?",
+  "type" : "named",
+  "target" : "react-redux/troubleshooting.md",
+  "source" : "react-redux"
+}, {
+  "question" : "Why does React Redux print a server-rendering hook warning when I run my tests, and how can I silence it?",
+  "type" : "unnamed",
+  "target" : "react-redux/troubleshooting.md",
+  "source" : "react-redux"
+}, {
+  "question" : "How do I use React Redux's Provider, useSelector, and useDispatch to connect a Redux Toolkit store to my React components?",
+  "type" : "named",
+  "target" : "react-redux/tutorials/quick-start.md",
+  "source" : "react-redux"
+}, {
+  "question" : "How do I set up Redux in a React app so components can read state and send actions to the store using React Redux?",
+  "type" : "unnamed",
+  "target" : "react-redux/tutorials/quick-start.md",
+  "source" : "react-redux"
+}, {
+  "question" : "In React Redux, what are the two forms of `mapDispatchToProps` for `connect` and what arguments does the function form receive?",
+  "type" : "named",
+  "target" : "react-redux/using-react-redux/connect-dispatching-actions-with-mapDispatchToProps.md",
+  "source" : "react-redux"
+}, {
+  "question" : "In React Redux, how can I give a connected component props that dispatch actions instead of using the dispatch prop directly?",
+  "type" : "unnamed",
+  "target" : "react-redux/using-react-redux/connect-dispatching-actions-with-mapDispatchToProps.md",
+  "source" : "react-redux"
+}, {
+  "question" : "How do I use React Router's `<Await>` component with `resolve` and `errorElement` to render a promise from a loader?",
+  "type" : "named",
+  "target" : "react-router/api/components/Await.md",
+  "source" : "react-router"
+}, {
+  "question" : "In React Router, how can I return an unawaited promise from a loader and render it with a fallback and error handling once it resolves?",
+  "type" : "unnamed",
+  "target" : "react-router/api/components/Await.md",
+  "source" : "react-router"
+}, {
+  "question" : "How does useBlocker work in React Router, and what are the states and methods of the Blocker object it returns?",
+  "type" : "named",
+  "target" : "react-router/api/hooks/useBlocker.md",
+  "source" : "react-router"
+}, {
+  "question" : "How can I stop a user from navigating away from a partially filled form in React Router and show a confirmation prompt instead?",
+  "type" : "unnamed",
+  "target" : "react-router/api/hooks/useBlocker.md",
+  "source" : "react-router"
+}, {
+  "question" : "How do I generate change files for a React Router pull request with `pnpm run changes:add`?",
+  "type" : "named",
+  "target" : "react-router/community/contributing.md",
+  "source" : "react-router"
+}, {
+  "question" : "What are the steps to fork, set up, and submit a pull request to the React Router repository?",
+  "type" : "unnamed",
+  "target" : "react-router/community/contributing.md",
+  "source" : "react-router"
+}, {
+  "question" : "How do I use the `handleError` export in the server entry and the `onError` prop on `HydratedRouter`/`RouterProvider` to report React Router errors?",
+  "type" : "named",
+  "target" : "react-router/how-to/error-reporting.md",
+  "source" : "react-router"
+}, {
+  "question" : "How can I log and send caught errors to an error reporting service in React Router, on both the server and the client, since the error boundary alone doesn't do that?",
+  "type" : "unnamed",
+  "target" : "react-router/how-to/error-reporting.md",
+  "source" : "react-router"
+}, {
+  "question" : "How do I use React Router's `createStaticHandler`, `createStaticRouter`, and `StaticRouterProvider` to server render without `@react-router/dev`?",
+  "type" : "named",
+  "target" : "react-router/start/data/custom.md",
+  "source" : "react-router"
+}, {
+  "question" : "How can I server render React Router with my own bundler and server, running loaders and actions for a request and then hydrating on the client?",
+  "type" : "unnamed",
+  "target" : "react-router/start/data/custom.md",
+  "source" : "react-router"
+}, {
+  "question" : "What does createActionCreatorInvariantMiddleware do in Redux Toolkit and what is its isActionCreator option for?",
+  "type" : "named",
+  "target" : "redux-toolkit/api/actionCreatorMiddleware.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "Is there a way in Redux Toolkit to catch when I accidentally dispatch an action creator function itself instead of calling it?",
+  "type" : "unnamed",
+  "target" : "redux-toolkit/api/actionCreatorMiddleware.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "What does getDefaultEnhancers return in Redux Toolkit and how do I use it to add a custom enhancer?",
+  "type" : "named",
+  "target" : "redux-toolkit/api/getDefaultEnhancers.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "In Redux Toolkit, how can I add my own store enhancer without losing the ones normally included by default?",
+  "type" : "unnamed",
+  "target" : "redux-toolkit/api/getDefaultEnhancers.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "In Redux Toolkit RTK Query, what does the object returned by `createApi` contain (reducer, middleware, endpoints, utils, hooks)?",
+  "type" : "named",
+  "target" : "redux-toolkit/rtk-query/api/created-api/overview.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "Should a Redux Toolkit app create one API service slice per base URL or multiple, and why does having several hurt performance and tag invalidation?",
+  "type" : "unnamed",
+  "target" : "redux-toolkit/rtk-query/api/created-api/overview.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "How do I use `api.injectEndpoints` and `overrideExisting` in Redux Toolkit RTK Query to add endpoints from separate files?",
+  "type" : "named",
+  "target" : "redux-toolkit/rtk-query/usage/code-splitting.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "How can I split my RTK Query API endpoints across multiple files in Redux Toolkit for code splitting and lazy loading?",
+  "type" : "unnamed",
+  "target" : "redux-toolkit/rtk-query/usage/code-splitting.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "How do I define a query endpoint with build.query() in Redux Toolkit Query and what options like transformResponse and providesTags can it take?",
+  "type" : "named",
+  "target" : "redux-toolkit/rtk-query/usage/queries.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "In Redux Toolkit Query, which generated React hooks are available for fetching cached data and how do they differ, including one that only fetches on demand?",
+  "type" : "unnamed",
+  "target" : "redux-toolkit/rtk-query/usage/queries.mdx",
+  "source" : "redux-toolkit"
+}, {
+  "question" : "How do I install and configure @tanstack/eslint-plugin-query with a flat ESLint config in TanStack Query?",
+  "type" : "named",
+  "target" : "tanstack-query/eslint/eslint-plugin-query.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "How can I get lint rules that catch common TanStack Query mistakes and enforce best practices in my project?",
+  "type" : "unnamed",
+  "target" : "tanstack-query/eslint/eslint-plugin-query.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "What properties does a TanStack Query `QueryFilters` object support, such as `exact`, `type`, `stale` and `predicate`?",
+  "type" : "named",
+  "target" : "tanstack-query/framework/react/guides/filters.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "In TanStack Query, how can I refetch or remove only certain cached queries, for example just the inactive ones whose key starts with a given prefix?",
+  "type" : "unnamed",
+  "target" : "tanstack-query/framework/react/guides/filters.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "In TanStack Query, how does the `placeholderData` option work and how does it differ from `initialData`?",
+  "type" : "named",
+  "target" : "tanstack-query/framework/react/guides/placeholder-query-data.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "How can I show temporary or previous data in a TanStack Query query while the real data loads, without storing that fake data in the cache?",
+  "type" : "unnamed",
+  "target" : "tanstack-query/framework/react/guides/placeholder-query-data.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "How do I use renderHook with a QueryClientProvider wrapper to test a custom useQuery hook in TanStack Query, and how do I disable retries in tests?",
+  "type" : "named",
+  "target" : "tanstack-query/framework/react/guides/testing.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "How can I unit test custom data-fetching hooks built on TanStack Query, including preventing the automatic retry behavior from causing test timeouts?",
+  "type" : "unnamed",
+  "target" : "tanstack-query/framework/react/guides/testing.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "What options and return properties does useInfiniteQuery add on top of useQuery in TanStack Query?",
+  "type" : "named",
+  "target" : "tanstack-query/framework/react/reference/useInfiniteQuery.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "In TanStack Query, how do I limit how many pages are kept in memory for a paginated/infinite list and know whether more pages are available in each direction?",
+  "type" : "unnamed",
+  "target" : "tanstack-query/framework/react/reference/useInfiniteQuery.md",
+  "source" : "tanstack-query"
+}, {
+  "question" : "How does Zustand's create-based store compare to Redux's createStore and Redux Toolkit for state modeling and render optimization?",
+  "type" : "named",
+  "target" : "zustand/learn/getting-started/comparison.md",
+  "source" : "zustand"
+}, {
+  "question" : "What are the key differences between Zustand and other React state management libraries like Redux and Valtio regarding immutable vs mutable state and how re-renders are optimized?",
+  "type" : "unnamed",
+  "target" : "zustand/learn/getting-started/comparison.md",
+  "source" : "zustand"
+}, {
+  "question" : "How do I use Zustand's createStore with React.createContext and useStore to initialize a store from component props?",
+  "type" : "named",
+  "target" : "zustand/learn/guides/initialize-state-with-props.md",
+  "source" : "zustand"
+}, {
+  "question" : "How can I create a per-component Zustand store initialized with props and share it down the React tree via a provider?",
+  "type" : "unnamed",
+  "target" : "zustand/learn/guides/initialize-state-with-props.md",
+  "source" : "zustand"
+}, {
+  "question" : "How do I use Zustand's combine middleware with create to build a tic-tac-toe game store with history and currentMove state?",
+  "type" : "named",
+  "target" : "zustand/learn/guides/tutorial-tic-tac-toe.md",
+  "source" : "zustand"
+}, {
+  "question" : "How can I implement move history and time travel for a React tic-tac-toe game using a Zustand store?",
+  "type" : "unnamed",
+  "target" : "zustand/learn/guides/tutorial-tic-tac-toe.md",
+  "source" : "zustand"
+}, {
+  "question" : "How do I use useStoreWithEqualityFn from zustand/traditional with a vanilla store and a custom equality function?",
+  "type" : "named",
+  "target" : "zustand/reference/hooks/use-store-with-equality-fn.md",
+  "source" : "zustand"
+}, {
+  "question" : "In Zustand, how can I read from a vanilla store in React while supplying my own comparison function to skip unnecessary re-renders?",
+  "type" : "unnamed",
+  "target" : "zustand/reference/hooks/use-store-with-equality-fn.md",
+  "source" : "zustand"
+}, {
+  "question" : "How do I use the Zustand devtools middleware and what options like actionsDenylist and anonymousActionType does it accept?",
+  "type" : "named",
+  "target" : "zustand/reference/middlewares/devtools.md",
+  "source" : "zustand"
+}, {
+  "question" : "How can I inspect and debug my Zustand store in the Redux DevTools browser extension, including hiding certain actions from the timeline?",
+  "type" : "unnamed",
+  "target" : "zustand/reference/middlewares/devtools.md",
+  "source" : "zustand"
+} ]

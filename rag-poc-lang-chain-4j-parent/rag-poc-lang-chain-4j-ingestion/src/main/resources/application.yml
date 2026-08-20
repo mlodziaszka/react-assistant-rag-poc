@@ -1,0 +1,36 @@
+rag:
+  ingestion:
+    corpus-path: ${RAG_CORPUS_PATH:../../docs}
+    max-tokens: 1500        # matches the Spring AI side, so the two collections are comparable
+    min-tokens: 64
+    batch-size: 200         # chunks per embed + addAll round trip
+    cost-per-m-tok: 0.02    # USD per 1M tokens, text-embedding-3-small
+
+app:
+  openai:
+    api-key: ${OPENAI_API_KEY}
+    embedding-model-name: text-embedding-3-small   # 1536-dim, cheap, fine for a PoC
+    max-retries: 10
+  qdrant:
+    host: ${QDRANT_HOST:localhost}
+    grpc-port: ${QDRANT_GRPC_PORT:6334}   # gRPC port, not the 6333 REST/dashboard port
+    collection-name: langchain4j-react-docs
+    vector-size: 1536   # must match the embedding model's dimension
+
+logging:
+  level:
+    dev.langchain4j: INFO
+    com.example.langchain4j.ragpoc: DEBUG
+
+---
+# Dry run: read and chunk the corpus, print its shape and what embedding it
+# would cost, then stop. The store bean is @Lazy and only resolved on the write
+# path, so this runs with Qdrant switched off entirely.
+spring:
+  config:
+    activate:
+      on-profile: dry-run
+
+rag:
+  ingestion:
+    dry-run: true

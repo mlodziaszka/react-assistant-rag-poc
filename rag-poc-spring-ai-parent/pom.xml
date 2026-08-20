@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Boot's starter parent supplies the spring-boot-dependencies BOM (so
+         starters need no versions) and sane plugin management. 3.5.14 is the
+         line Spring AI 1.1.5 is compiled and tested against — see the
+         spring-boot-starter version inside spring-ai-autoconfigure-*. Do not
+         bump this to Boot 4.x without also moving Spring AI to a version that
+         targets Spring Framework 7. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.14</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example.springai</groupId>
+    <artifactId>rag-poc-spring-ai-parent</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>rag-poc-spring-ai-parent</name>
+    <description>Spring AI RAG PoC: Anthropic chat + OpenAI embeddings + Qdrant vector store</description>
+
+    <modules>
+        <module>rag-poc-spring-ai-ingestion</module>
+        <module>rag-poc-spring-ai-chatbot</module>
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <spring-ai.version>1.1.5</spring-ai.version>
+        <rag-poc.version>0.0.1-SNAPSHOT</rag-poc.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.ai</groupId>
+                <artifactId>spring-ai-bom</artifactId>
+                <version>${spring-ai.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Version declared once here so the modules can depend on the
+                 shared corpus types without repeating it. -->
+            <dependency>
+                <groupId>com.example</groupId>
+                <artifactId>rag-poc-ingestion-common</artifactId>
+                <version>${rag-poc.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

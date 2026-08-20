@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example.springai</groupId>
+        <artifactId>rag-poc-spring-ai-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>rag-poc-spring-ai-chatbot</artifactId>
+    <name>rag-poc-spring-ai-chatbot</name>
+    <description>Spring AI RAG PoC: Anthropic chat + OpenAI embeddings + Qdrant vector store</description>
+
+    <!-- java.version and the Spring AI BOM are inherited from the parent.
+         Redeclaring them here only creates two places to forget to bump. -->
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Chat provider: Anthropic (chat-only, no embeddings). -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-anthropic</artifactId>
+        </dependency>
+
+        <!-- Embedding provider: OpenAI. Anthropic can't embed, so retrieval
+             needs a second provider. This is the whole "abstraction isn't 1:1
+             across capabilities" point, made concrete in the build. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-model-openai</artifactId>
+        </dependency>
+
+        <!-- QuestionAnswerAdvisor lives here. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-advisors-vector-store</artifactId>
+        </dependency>
+
+        <!-- Vector store: Qdrant (Phase 3), replacing SimpleVectorStore.
+             Autoconfigures a VectorStore bean from spring.ai.vectorstore.qdrant.*
+             in application.yml — VectorStoreConfig.java is gone, nothing else changes. -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-vector-store-qdrant</artifactId>
+        </dependency>
+
+        <!-- Shared corpus DTOs. Note chatbot deliberately does NOT depend on
+             the ingestion module: ingestion is a separate process that loads
+             Qdrant, chatbot only reads from it. -->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>rag-poc-ingestion-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

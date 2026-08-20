@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>rag-poc-ingestion-common</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>jar</packaging>
+    <name>rag-poc-ingestion-common</name>
+    <description>Ingestion common types shared by the Spring AI and LangChain4j PoCs</description>
+
+    <!-- Framework-free on purpose: both PoCs depend on it, and they sit on
+         different Spring Boot lines. Only Jackson is needed here. -->
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>25</maven.compiler.release>
+        <!-- Matches jackson-bom.version in spring-boot-dependencies 3.5.14, so
+             putting this jar on a Boot classpath can't split Jackson across two
+             versions. The old pom hand-pinned jackson-annotations 2.21 against
+             jackson-databind 2.18.3 — three minors apart. Note the BOM really
+             does resolve annotations to "2.21" and databind to "2.21.2":
+             Jackson 2.20+ drops the patch component from jackson-annotations,
+             which is exactly the kind of thing to let the BOM decide. -->
+        <jackson.version>2.21.2</jackson.version>
+        <!-- Pinned to the version spring-ai-commons 1.1.5 declares, so the Spring
+             AI modules don't end up with two JTokkit versions on the classpath.
+             JTokkit is a standalone tokenizer with no framework coupling, which
+             is why it's acceptable in this otherwise dependency-free module —
+             and it's what lets both PoCs count tokens with the same ruler. -->
+        <jtokkit.version>1.1.0</jtokkit.version>
+        <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- jackson-databind pulls jackson-annotations and jackson-core
+             transitively at the BOM-aligned version; declared explicitly
+             because the DTOs reference the annotations directly. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!-- Real BPE token counting; see TokenCounter. -->
+        <dependency>
+            <groupId>com.knuddels</groupId>
+            <artifactId>jtokkit</artifactId>
+            <version>${jtokkit.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven-compiler-plugin.version}</version>
+                <!-- release, not source/target: source/target 25 still compiles
+                     against the running JDK's API and can link methods that
+                     don't exist on the target. -->
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example.langchain4j</groupId>
+        <artifactId>rag-poc-lang-chain-4j-parent</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>rag-poc-lang-chain-4j-chatbot</artifactId>
+    <name>rag-poc-lang-chain-4j-chatbot</name>
+    <description>LangChain4j RAG PoC with manually-constructed model beans (no beta starters) + Qdrant vector store</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Core: AiServices, splitters, InMemoryEmbeddingStore, ingestor, retriever. -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j</artifactId>
+        </dependency>
+
+        <!-- Anthropic chat integration (GA, no starter, no autoconfiguration).
+             We build the AnthropicChatModel bean ourselves. -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-anthropic</artifactId>
+        </dependency>
+
+        <!-- OpenAI embedding integration (GA, no starter).
+             We build the OpenAiEmbeddingModel bean ourselves. -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-open-ai</artifactId>
+        </dependency>
+
+        <!-- Qdrant embedding store integration (Phase 3). Unlike
+             langchain4j-anthropic/-open-ai above, this one is NOT GA in the
+             1.18.1 BOM — it resolves to 1.18.1-beta28. There's no GA
+             alternative for Qdrant in LangChain4j yet, so this is a
+             deliberate, acknowledged exception to the GA-only policy rather
+             than an oversight. The module itself is a thin wrapper around
+             the GA io.qdrant:client, so the risk is low. -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-qdrant</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

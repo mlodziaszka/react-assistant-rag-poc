@@ -1,0 +1,34 @@
+spring:
+  ai:
+    model:
+      chat: anthropic       # chat comes from Claude
+      embedding: openai     # embeddings come from OpenAI
+
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          model: claude-haiku-4-5   # cheap/fast for PoC; bump to claude-sonnet-4-5 for quality
+          temperature: 0.3
+          max-tokens: 1024
+
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        options:
+          model: text-embedding-3-small   # 1536-dim, cheap, fine for a PoC
+
+    vectorstore:
+      qdrant:
+        host: ${QDRANT_HOST:localhost}
+        port: ${QDRANT_GRPC_PORT:6334}   # gRPC port, not the 6333 REST/dashboard port
+        collection-name: spring-ai-react-docs
+        use-tls: false
+        api-key: ${QDRANT_API_KEY:}      # blank for the local docker-compose instance
+        initialize-schema: true          # creates the collection (right dimension/distance) on startup
+
+# Turn up logging so you can watch retrieval happen.
+logging:
+  level:
+    org.springframework.ai: INFO
+    com.example.ragpoc: DEBUG

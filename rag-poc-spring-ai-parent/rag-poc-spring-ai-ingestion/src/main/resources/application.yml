@@ -1,0 +1,65 @@
+rag:
+  ingestion:
+    corpus-path: ${RAG_CORPUS_PATH:../../docs}
+    chunker: heading        # heading | token — swap to compare retrieval quality
+    max-tokens: 1500
+    min-tokens: 64
+    batch-size: 200         # chunks per VectorStore.add call
+    cost-per-m-tok: 0.02    # USD per 1M tokens, text-embedding-3-small
+    # repo_path kept, natural_key excluded: both carry the file path, and embedding
+    # it once acted as a filename keyword boost that won the createSlice ranking.
+    # Excluding natural_key does not affect chunk IDs — StableIds reads it from the
+    # metadata map, which this only filters on the way into the embedding text.
+    excluded-embed-metadata-keys: ['commit', 'url', 'natural_key', 'chunk_index', 'chunker']
+
+spring:
+  ai:
+    model:
+      embedding: openai
+
+    retry:
+      on-http-codes: [429]
+      max-attempts: 10
+      backoff:
+        initial-interval: 20s   # the TPM window is per-minute; sub-second retries just burn attempts
+        multiplier: 2
+        max-interval: 60s
+
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      embedding:
+        options:
+          model: text-embedding-3-small   # 1536-dim, cheap, fine for a PoC
+
+    vectorstore:
+      qdrant:
+        host: ${QDRANT_HOST:localhost}
+        port: ${QDRANT_GRPC_PORT:6334}   # gRPC port, not the 6333 REST/dashboard port
+        collection-name: spring-ai-react-docs
+        use-tls: false
+        api-key: ${QDRANT_API_KEY:}      # blank for the local docker-compose instance
+        initialize-schema: true          # creates the collection (right dimension/distance) on startup
+
+logging:
+  level:
+    org.springframework.ai: INFO
+    com.example.ragpoc: DEBUG
+    com.example.springai.ragpoc: DEBUG
+
+---
+# Dry run: read and chunk the corpus, print its shape and what embedding it
+# would cost, then stop. Turning off initialize-schema is what lets this run
+# with Qdrant not started at all — it's the only thing that touches the
+# database during context startup.
+spring:
+  config:
+    activate:
+      on-profile: dry-run
+  ai:
+    vectorstore:
+      qdrant:
+        initialize-schema: false
+
+rag:
+  ingestion:
+    dry-run: true

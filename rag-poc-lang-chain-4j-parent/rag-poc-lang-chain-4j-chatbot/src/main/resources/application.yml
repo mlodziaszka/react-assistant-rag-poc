@@ -1,0 +1,28 @@
+# No LangChain4j starter is on the classpath, so the langchain4j.* auto-binding
+# properties no longer apply. We define our own namespace and read it in
+# ModelConfig. Keys are injected from environment variables.
+app:
+  anthropic:
+    api-key: ${ANTHROPIC_API_KEY}
+    model-name: claude-haiku-4-5     # cheap/fast for PoC; claude-sonnet-4-5 for quality
+    temperature: 0.3
+    max-tokens: 1024
+  openai:
+    api-key: ${OPENAI_API_KEY}
+    embedding-model-name: text-embedding-3-small
+  # Phase 3: real vector DB instead of InMemoryEmbeddingStore. langchain4j-qdrant
+  # has no autoconfiguration (no starter), so these are read by hand in
+  # AssistantConfig, same pattern as the model beans in ModelConfig.
+  qdrant:
+    host: ${QDRANT_HOST:localhost}
+    grpc-port: ${QDRANT_GRPC_PORT:6334}
+    collection-name: langchain4j-react-docs
+    vector-size: 1536   # must match the embedding model's dimension (text-embedding-3-small)
+  # Phase 5: MCP client, connecting to the standalone mcp-server module over SSE.
+  mcp:
+    server-url: ${MCP_SERVER_URL:http://localhost:8081}
+
+logging:
+  level:
+    dev.langchain4j: INFO
+    com.example.ragpoc: DEBUG
